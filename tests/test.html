@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포트폴리오 객체 확인 사례</title>
+  <style>
+    body { font-family: -apple-system, "Malgun Gothic", sans-serif; background: #0e0f11; color: #ececec; padding: 24px; }
+    h1 { font-size: 1.3rem; margin-bottom: 4px; }
+    #summary { margin: 8px 0 20px; font-weight: 700; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    th, td { border: 1px solid #2a2d32; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #17191c; }
+    td.pass { color: #4ade80; font-weight: 700; }
+    td.fail { color: #f87171; font-weight: 700; }
+    code { font-size: 0.8rem; color: #c3c6cc; }
+  </style>
+</head>
+<body>
+  <h1>포트폴리오 객체 확인 사례</h1>
+  <div id="summary"></div>
+  <table>
+    <thead><tr><th>구분</th><th>사례</th><th>입력·요청</th><th>예상 결과</th><th>실제 결과</th><th>판정</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+
+  <!-- 실제 페이지와 같은 코드를 그대로 불러와서 확인한다 -->
+  <script src="../js/models.js"></script>
+  <script src="../js/views.js"></script>
+  <script src="../js/section.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="tests.js"></script>
+  <script>
+    const results = runAll();
+    const tbody = document.getElementById("results");
+    for (const r of results) {
+      const tr = document.createElement("tr");
+      for (const [text, cls] of [[r.category], [r.name], [r.input, "code"], [r.expected], [r.actual], [r.pass ? "PASS" : "FAIL", r.pass ? "pass" : "fail"]]) {
+        const td = document.createElement("td");
+        if (cls === "code") { const c = document.createElement("code"); c.textContent = text; td.append(c); }
+        else { td.textContent = text; if (cls) td.className = cls; }
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    const passed = results.filter((r) => r.pass).length;
+    document.getElementById("summary").textContent = `${passed} / ${results.length} 통과`;
+    document.title = `${passed}/${results.length} 통과`;
+  </script>
+</body>
+</html>
