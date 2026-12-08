@@ -36,7 +36,7 @@ const PORTFOLIO_DATA = {
       title: "오하아사 운세 웹사이트",
       year: 2025,
       description: "일본 아침 방송 '오하아사'의 별자리 운세를 간단한 설문을 통해 확인할 수 있는 웹사이트입니다.",
-      tags: ["Web"],
+      tags: ["Web", "팀 프로젝트"],
     },
     {
       title: "Workout Log (계획 중)",
