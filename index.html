@@ -109,6 +109,20 @@
     .timeline li.goal::before { background: var(--bg); border: 2px solid var(--accent); }
     .timeline .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
 
+    /* Generated content (OOP 개선으로 추가) */
+    .muted { color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .filter-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn { border: 1px solid var(--line); cursor: pointer; font-size: 0.8rem; padding: 5px 12px; transition: 0.2s; }
+    .filter-btn:hover { border-color: var(--accent); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #111; }
+    .order-select {
+      font-family: var(--mono); font-size: 0.8rem; padding: 6px 10px; border-radius: 8px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    }
+    .empty { color: var(--muted); padding: 24px 0; }
+    .timeline li.empty::before { display: none; }
+
     /* Contact */
     .contact { text-align: center; padding-bottom: 80px; }
     .contact p { color: var(--muted); margin-bottom: 28px; }
@@ -171,7 +185,7 @@
           <li><b>LEADERSHIP</b>컴퓨터공학부 학생회 집행부장</li>
           <li><b>EXPLORING</b>Exercise Science · Automotive</li>
           <li><b>LANGUAGES</b>한국어 · English</li>
-          <li><b>CERTIFICATION</b>생활스포츠지도사 2급 (보디빌딩) 준비중</li>
+          <li><b>CERTIFICATION</b>생활스포츠지도사 2급 (보디빌딩) 준비 중</li>
         </ul>
       </div>
     </section>
@@ -180,18 +194,8 @@
     <section id="activities">
       <div class="label">02. Activities</div>
       <h2>함께 일하는 법을 배운 시간</h2>
-      <ul class="timeline">
-        <li>
-          <div class="when">2026</div>
-          <strong>컴퓨터공학부 학생회 집행부장</strong><br />
-          <span style="color: var(--muted)">학생회 집행부를 이끌며 학과 행사의 기획과 운영을 맡고 있습니다. 역할을 나누고 일정을 조율하며, 여러 사람이 함께 하나의 결과를 만들어 내는 과정을 배우고 있습니다.</span>
-        </li>
-        <li>
-          <div class="when">2025</div>
-          <strong>컴퓨터공학부 학생회 · 과대표</strong><br />
-          <span style="color: var(--muted)">학생회원으로 학과 행사를 함께 준비하는 한편, 과대표로서 학우들의 의견을 모으고 학과와 학생 사이의 소통 창구 역할을 했습니다.</span>
-        </li>
-      </ul>
+      <!-- 내용은 js/data.js 의 activities 에서 생성 -->
+      <ul class="timeline" id="activities-list"></ul>
     </section>
 
     <!-- ===== SKILLS ===== -->
@@ -227,23 +231,9 @@
     <section id="projects">
       <div class="label">04. Projects</div>
       <h2>프로젝트</h2>
-      <div class="cards">
-        <a class="card" href="#">
-          <h3>Personal Portfolio</h3>
-          <p>GitHub Pages로 직접 배포한 이 페이지입니다. HTML과 CSS만으로 반응형 레이아웃을 구성했습니다.</p>
-          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
-        </a>
-        <a class="card" href="#">
-          <h3>오하아사 운세 웹사이트</h3>
-          <p>일본 아침 방송 '오하아사'의 별자리 운세를 간단한 설문을 통해 웹에서 확인할 수 있는 사이트를 만들었습니다.</p>
-          <div class="tags"><span class="tag">Web</span><span class="tag">2025</span></div>
-        </a>
-        <a class="card" href="#">
-          <h3>Workout Log (계획 중)</h3>
-          <p>운동 기록을 분석하고 부위별 볼륨을 시각화해 주는 웹 앱을 구상하고 있습니다.</p>
-          <div class="tags"><span class="tag">Idea</span><span class="tag">Data</span></div>
-        </a>
-      </div>
+      <!-- 필터·정렬 버튼과 카드는 js/data.js 의 projects 에서 생성 -->
+      <div class="controls" id="projects-controls"></div>
+      <div class="cards" id="projects-list"></div>
     </section>
 
     <!-- ===== FITNESS ===== -->
@@ -252,13 +242,13 @@
       <h2>운동은 저의 또 다른 전공입니다</h2>
       <div class="stats">
         <div class="stat"><div class="num">3+ yrs</div><div class="desc">웨이트 트레이닝 경력</div></div>
-        <div class="stat"><div class="num">510 Kg</div><div class="desc">3대 무게</div></div>
-        <div class="stat"><div class="num">6 days</div><div class="desc">주 6일 운동</div></div>
+        <div class="stat"><div class="num">510 kg</div><div class="desc">3대 운동 합계</div></div>
+        <div class="stat"><div class="num">6 days</div><div class="desc">주간 분할 루틴</div></div>
       </div>
       <ul class="timeline">
         <li>
           <div class="when">START</div>
-          웨이트 트레이닝 시작, 영상으로 독학
+          웨이트 트레이닝 시작, 영상과 자료로 독학
         </li>
         <li class="goal">
           <div class="when">IN PROGRESS</div>
@@ -279,23 +269,8 @@
     <section id="automotive">
       <div class="label">06. Automotive</div>
       <h2>바퀴 달린 컴퓨터에 끌리는 이유</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>왜 자동차인가</h3>
-          <p>엔진과 서스펜션 같은 기계 장치부터 센서와 전자 제어까지, 자동차는 수많은 시스템이 맞물려 움직입니다. 그 구조를 손으로 직접 이해해 보고 싶습니다.</p>
-          <div class="tags"><span class="tag">Mechanical</span><span class="tag">Curiosity</span></div>
-        </div>
-        <div class="card">
-          <h3>컴공 × 정비</h3>
-          <p>요즘 자동차는 수십 개의 ECU와 소프트웨어로 제어됩니다. 진단 장비, 차량 네트워크, 전기차 시스템처럼 컴퓨터공학 지식이 강점이 되는 영역에 관심이 있습니다.</p>
-          <div class="tags"><span class="tag">ECU</span><span class="tag">Diagnostics</span><span class="tag">EV</span></div>
-        </div>
-        <div class="card">
-          <h3>Next Step</h3>
-          <p>아직은 탐색 단계입니다. 기초 정비 지식을 쌓고, 자동차정비기능사 같은 자격증을 알아보며 이 길이 저에게 맞는지 직접 확인해 보려 합니다.</p>
-          <div class="tags"><span class="tag">Learning</span><span class="tag">Certification</span></div>
-        </div>
-      </div>
+      <!-- 내용은 js/data.js 의 automotive 에서 생성 -->
+      <div class="cards" id="automotive-list"></div>
     </section>
 
     <!-- ===== CONTACT ===== -->
@@ -310,7 +285,15 @@
     </section>
   </main>
 
-  <footer>© 2026 유창민 · Built with HTML & CSS · Hosted on GitHub Pages</footer>
+  <footer>© 2026 유창민 · Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</footer>
+
+  <noscript><p style="text-align:center;color:#9a9ea6">일부 섹션은 JavaScript가 켜져 있어야 표시됩니다.</p></noscript>
+  <!-- 순서 중요: 모델 → 뷰 → 섹션 → 데이터 → 조립 -->
+  <script src="js/models.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/section.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 
 </body>
 </html>
