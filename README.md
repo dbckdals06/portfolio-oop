@@ -3,7 +3,7 @@
 - 실행 페이지: https://dbckdals06.github.io/portfolio-oop/
 - 확인 사례 페이지: https://dbckdals06.github.io/portfolio-oop/tests/test.html
 - 개선 전 페이지(보관본): https://dbckdals06.github.io/portfolio-oop/before/
-- 비교 자료: 이 저장소의 첫 커밋 `개선 전: 기존 포트폴리오 원본` ↔ 두 번째 커밋 `객체지향 구조로 개선` (Commits 탭에서 diff 확인)
+- 비교 자료: `before/index.html`(개선 전 원본 보관본) ↔ 현재 `index.html`, Commits 탭의 `개선 전: 기존 포트폴리오 원본` 커밋 이후 변경 내역
 
 ## 1. 무엇을, 왜 개선했나
 
@@ -62,10 +62,11 @@ sequenceDiagram
 
 ## 4. 적용한 객체지향 개념
 
-- **캡슐화:** 모든 상태를 private 필드(`#title`, `#tag` 등)로 두고, 바꾸는 방법은 검사를 거치는 메서드(`selectTag`, `add`)로만 열어 두었다. 태그 배열은 복사 후 `Object.freeze` 처리해서 밖에서 받은 배열을 고치거나 `item.tags.push()`를 해도 항목이 바뀌지 않는다.
-- **책임 분리:** "무엇을 보여줄지"(Collection, Query)와 "어떻게 보여줄지"(Renderer)를 나눴다. 모델 파일은 DOM을 전혀 모른다.
-- **다형성(상속 없이):** `CardRenderer`와 `TimelineRenderer`는 같은 메서드 `render(items)`를 가진다. `PortfolioSection`은 이 약속만 알기 때문에 어떤 Renderer든 끼울 수 있다. 확인 사례 X3에서는 활동 데이터를 카드로 바꿔 그려 봤다.
-- **상속을 쓰지 않은 이유:** 활동, 프로젝트, 자동차 항목은 필드와 규칙이 거의 같다. 차이(연도 필수 여부, 표시 방식)는 `ItemCollection`의 옵션과 Renderer 교체로 충분히 표현된다. 하위 클래스를 만들면 파일과 클래스만 늘고 달라지는 동작이 없어서 **조합(composition)** 을 택했다.
+**결정 1. 규칙은 항목 객체가, 표시는 Renderer가 맡는다**
+`PortfolioItem`이 생성될 때 스스로 규칙을 검사하고, Renderer는 이미 검증된 항목만 받아서 그린다. 규칙이 한곳에 있어서 데이터를 어디에 추가하든 같은 검사를 거치고, 화면 없이 규칙만 테스트할 수 있다(확인 사례 E1~E5). Renderer가 그릴 때마다 검사하는 방식은 카드와 타임라인 두 곳에 같은 코드가 중복되어 택하지 않았다.
+
+**결정 2. 상속 대신 조합을 쓴다**
+세 섹션의 항목은 필드와 규칙이 거의 같고, 차이는 연도 필수 여부와 표시 방식뿐이다. 그래서 하위 클래스를 만들지 않고 `ItemCollection`의 옵션(`requireYear`)과 Renderer 교체로 차이를 표현했다(확인 사례 X3).
 
 ## 5. 확인 사례
 
