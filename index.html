@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유창민 | Portfolio</title>
+  <meta name="description" content="컴퓨터공학 전공생 유창민의 포트폴리오" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #17191c;
+      --line: #2a2d32;
+      --text: #ececec;
+      --muted: #9a9ea6;
+      --accent: #ff5a1f;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6vw;
+      background: rgba(14, 15, 17, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .logo { font-family: var(--mono); font-weight: 700; }
+    nav .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 24px; list-style: none; font-size: 0.92rem; color: var(--muted); }
+    nav ul a:hover { color: var(--text); }
+
+    /* Layout */
+    main { max-width: 980px; margin: 0 auto; padding: 0 6vw; }
+    section { padding: 96px 0 24px; }
+    .label {
+      font-family: var(--mono); font-size: 0.85rem; color: var(--accent);
+      letter-spacing: 0.05em; margin-bottom: 12px;
+    }
+    h2 { font-size: 2rem; font-weight: 800; margin-bottom: 28px; letter-spacing: -0.02em; }
+
+    /* Hero */
+    .hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+    .hero .label { font-size: 0.95rem; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { margin-top: 24px; max-width: 560px; color: var(--muted); font-size: 1.1rem; }
+    .hero .cta { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--line); transition: 0.2s;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+    .about-grid p { color: #cfd2d6; margin-bottom: 16px; }
+    .facts { list-style: none; border-left: 2px solid var(--accent); padding-left: 20px; }
+    .facts li { margin-bottom: 14px; }
+    .facts b { display: block; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 24px; transition: 0.2s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-family: var(--mono); font-size: 0.75rem; padding: 3px 9px;
+      border-radius: 999px; background: #22252a; color: #c3c6cc;
+    }
+
+    /* Skills */
+    .skill-group { margin-bottom: 22px; }
+    .skill-group h3 { font-size: 0.95rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+    .skill-group .tags { margin-top: 0; }
+    .skill-group .tag { font-size: 0.85rem; padding: 6px 12px; }
+
+    /* Fitness */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+    .stat .num { font-size: 2.2rem; font-weight: 900; color: var(--accent); line-height: 1.1; }
+    .stat .desc { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+    .timeline { list-style: none; border-left: 1px solid var(--line); margin-left: 6px; }
+    .timeline li { position: relative; padding: 0 0 22px 26px; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -6px; top: 8px;
+      width: 11px; height: 11px; border-radius: 50%; background: var(--accent);
+    }
+    .timeline li.goal::before { background: var(--bg); border: 2px solid var(--accent); }
+    .timeline .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+    /* Contact */
+    .contact { text-align: center; padding-bottom: 80px; }
+    .contact p { color: var(--muted); margin-bottom: 28px; }
+    .contact .cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    footer {
+      text-align: center; padding: 28px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem; font-family: var(--mono);
+    }
+
+    @media (max-width: 720px) {
+      nav ul { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      section { padding-top: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">changmin<span>.dev</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#fitness">Fitness</a></li>
+      <li><a href="#automotive">Automotive</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="label">// Hello, I'm 유창민</div>
+      <h1>무엇이든<br /><em>어떻게 작동하는지</em><br />궁금한 사람입니다.</h1>
+      <p>코드가 어떻게 돌아가는지, 몸이 어떻게 변하는지, 기계가 어떻게 움직이는지 직접 뜯어보고 이해하는 걸 좋아합니다. 컴퓨터공학을 전공하며 운동과학과 자동차 정비, 두 방향의 진로를 열어두고 탐색하고 있습니다.</p>
+      <div class="cta">
+        <a href="#projects" class="btn primary">프로젝트 보기</a>
+        <a href="#fitness" class="btn">Fitness</a>
+        <a href="#automotive" class="btn">Automotive</a>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="label">01. About</div>
+      <h2>저는 이런 사람입니다</h2>
+      <div class="about-grid">
+        <div>
+          <p>대학에서 컴퓨터공학을 공부하고 있습니다. 문제를 작은 단위로 쪼개고, 데이터를 보고, 반복하며 개선하는 과정을 좋아합니다.</p>
+          <p>이 방식은 운동에도 그대로 적용됩니다. 3년 넘게 PT 없이 영상과 자료만으로 웨이트 트레이닝을 독학했고, 지금은 생활스포츠지도사 2급(보디빌딩) 자격을 준비하고 있습니다.</p>
+          <p>최근에는 자동차에도 관심을 두고 있습니다. 기계와 전자, 소프트웨어가 한데 모인 자동차는 제가 좋아하는 "작동 원리"가 가장 많이 담긴 물건이라고 생각합니다.</p>
+          <p>캐나다에서 약 3년간 유학하며 다양한 환경에 적응하는 법을 배웠고, 영어로 소통하는 데 어려움이 없습니다.</p>
+        </div>
+        <ul class="facts">
+          <li><b>MAJOR</b>Computer Engineering</li>
+          <li><b>SECOND MAJOR</b>English Interpretation &amp; Translation</li>
+          <li><b>LEADERSHIP</b>컴퓨터공학부 학생회 집행부장</li>
+          <li><b>EXPLORING</b>Exercise Science · Automotive</li>
+          <li><b>LANGUAGES</b>한국어 · English</li>
+          <li><b>CERTIFICATION</b>생활스포츠지도사 2급 (보디빌딩) 준비중</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ACTIVITIES ===== -->
+    <section id="activities">
+      <div class="label">02. Activities</div>
+      <h2>함께 일하는 법을 배운 시간</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">2026</div>
+          <strong>컴퓨터공학부 학생회 집행부장</strong><br />
+          <span style="color: var(--muted)">학생회 집행부를 이끌며 학과 행사의 기획과 운영을 맡고 있습니다. 역할을 나누고 일정을 조율하며, 여러 사람이 함께 하나의 결과를 만들어 내는 과정을 배우고 있습니다.</span>
+        </li>
+        <li>
+          <div class="when">2025</div>
+          <strong>컴퓨터공학부 학생회 · 과대표</strong><br />
+          <span style="color: var(--muted)">학생회원으로 학과 행사를 함께 준비하는 한편, 과대표로서 학우들의 의견을 모으고 학과와 학생 사이의 소통 창구 역할을 했습니다.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <div class="label">03. Skills</div>
+      <h2>다룰 수 있는 것들</h2>
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">C</span>
+          <span class="tag">Python</span>
+          <span class="tag">HTML / CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Coursework</h3>
+        <div class="tags">
+          <span class="tag">논리회로</span>
+          <span class="tag">오픈소스</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+      <div class="label">04. Projects</div>
+      <h2>프로젝트</h2>
+      <div class="cards">
+        <a class="card" href="#">
+          <h3>Personal Portfolio</h3>
+          <p>GitHub Pages로 직접 배포한 이 페이지입니다. HTML과 CSS만으로 반응형 레이아웃을 구성했습니다.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
+        </a>
+        <a class="card" href="#">
+          <h3>오하아사 운세 웹사이트</h3>
+          <p>일본 아침 방송 '오하아사'의 별자리 운세를 간단한 설문을 통해 웹에서 확인할 수 있는 사이트를 만들었습니다.</p>
+          <div class="tags"><span class="tag">Web</span><span class="tag">2025</span></div>
+        </a>
+        <a class="card" href="#">
+          <h3>Workout Log (계획 중)</h3>
+          <p>운동 기록을 분석하고 부위별 볼륨을 시각화해 주는 웹 앱을 구상하고 있습니다.</p>
+          <div class="tags"><span class="tag">Idea</span><span class="tag">Data</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== FITNESS ===== -->
+    <section id="fitness">
+      <div class="label">05. Fitness Journey</div>
+      <h2>운동은 저의 또 다른 전공입니다</h2>
+      <div class="stats">
+        <div class="stat"><div class="num">3+ yrs</div><div class="desc">웨이트 트레이닝 경력</div></div>
+        <div class="stat"><div class="num">510 Kg</div><div class="desc">3대 무게</div></div>
+        <div class="stat"><div class="num">6 days</div><div class="desc">주 6일 운동</div></div>
+      </div>
+      <ul class="timeline">
+        <li>
+          <div class="when">START</div>
+          웨이트 트레이닝 시작, 영상으로 독학
+        </li>
+        <li class="goal">
+          <div class="when">IN PROGRESS</div>
+          생활스포츠지도사 2급 (보디빌딩) 준비 중
+        </li>
+        <li class="goal">
+          <div class="when">NEXT GOAL</div>
+          보디빌딩 무대에 서기
+        </li>
+        <li class="goal">
+          <div class="when">LONG-TERM</div>
+          NASM-CES 취득, 운동과학 분야로 커리어 확장
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== AUTOMOTIVE ===== -->
+    <section id="automotive">
+      <div class="label">06. Automotive</div>
+      <h2>바퀴 달린 컴퓨터에 끌리는 이유</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>왜 자동차인가</h3>
+          <p>엔진과 서스펜션 같은 기계 장치부터 센서와 전자 제어까지, 자동차는 수많은 시스템이 맞물려 움직입니다. 그 구조를 손으로 직접 이해해 보고 싶습니다.</p>
+          <div class="tags"><span class="tag">Mechanical</span><span class="tag">Curiosity</span></div>
+        </div>
+        <div class="card">
+          <h3>컴공 × 정비</h3>
+          <p>요즘 자동차는 수십 개의 ECU와 소프트웨어로 제어됩니다. 진단 장비, 차량 네트워크, 전기차 시스템처럼 컴퓨터공학 지식이 강점이 되는 영역에 관심이 있습니다.</p>
+          <div class="tags"><span class="tag">ECU</span><span class="tag">Diagnostics</span><span class="tag">EV</span></div>
+        </div>
+        <div class="card">
+          <h3>Next Step</h3>
+          <p>아직은 탐색 단계입니다. 기초 정비 지식을 쌓고, 자동차정비기능사 같은 자격증을 알아보며 이 길이 저에게 맞는지 직접 확인해 보려 합니다.</p>
+          <div class="tags"><span class="tag">Learning</span><span class="tag">Certification</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+      <div class="label">07. Contact</div>
+      <h2>함께 이야기해요</h2>
+      <p>개발, 운동, 자동차, 무엇이든 편하게 연락 주세요.</p>
+      <div class="cta">
+        <a href="https://github.com/dbckdals06" class="btn primary" target="_blank">GitHub</a>
+        <a href="mailto:ycm0836@gmail.com" class="btn">Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 유창민 · Built with HTML & CSS · Hosted on GitHub Pages</footer>
+
+</body>
+</html>
